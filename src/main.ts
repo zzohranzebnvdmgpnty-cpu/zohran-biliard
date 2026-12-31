@@ -14,8 +14,9 @@ async function boot(): Promise<void> {
   // The ball numbers and wall sign are drawn with these fonts, so wait for them.
   await Promise.all([
     initPhysics(),
-    document.fonts.load('700 64px Archivo', '0123456789'),
-    document.fonts.load('700 64px "Barlow Condensed"', 'ZOHRAN'),
+    // A blocked font must not stop the game; the system font takes over.
+    document.fonts.load('700 64px Archivo', '0123456789').catch(() => []),
+    document.fonts.load('700 64px "Barlow Condensed"', 'ZOHRAN').catch(() => []),
   ]);
 
   const scene = new SceneManager(document.getElementById('view')!);
