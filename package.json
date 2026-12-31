@@ -1,0 +1,26 @@
+{
+  "name": "zohran-billiard-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ZOHRAN BILLIARD GAME - a realistic 3D billiards game",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@fontsource/archivo": "^6.0.2",
+    "@fontsource/barlow-condensed": "^6.0.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

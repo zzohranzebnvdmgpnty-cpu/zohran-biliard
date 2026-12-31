@@ -1,0 +1,10 @@
+{
+  "name": "ZOHRAN BILLIARD GAME",
+  "short_name": "Zohran Billiard",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#070b09",
+  "theme_color": "#070b09",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
