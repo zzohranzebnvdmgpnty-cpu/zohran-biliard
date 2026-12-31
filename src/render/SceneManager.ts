@@ -23,6 +23,10 @@ export class SceneManager {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
   readonly balls: THREE.Mesh[] = [];
+  private readonly ballGeometry = {
+    high: createBallGeometry(BALL_RADIUS, 'high'),
+    low: createBallGeometry(BALL_RADIUS, 'low'),
+  };
   private readonly shadows: THREE.InstancedMesh;
   private readonly lamps: THREE.Group;
   private readonly signs: THREE.Group;
@@ -78,7 +82,7 @@ export class SceneManager {
     }
     this.scene.add(new THREE.HemisphereLight('#ffe9cc', '#2c4a38', 0.75));
 
-    const geometry = createBallGeometry(BALL_RADIUS, 'high');
+    const geometry = this.ballGeometry.high;
     createBallMaterials(ballEnv).forEach((material) => {
       const mesh = new THREE.Mesh(geometry, material);
       mesh.castShadow = true;
@@ -134,6 +138,8 @@ export class SceneManager {
     this.key.shadow.mapSize.set(size, size);
     this.key.shadow.map?.dispose();
     this.key.shadow.map = null;
+    this.ceiling = 4;
+    for (const ball of this.balls) ball.geometry = this.ballGeometry[q === 'low' ? 'low' : 'high'];
     this.renderer.setPixelRatio(this.pixelRatio);
     this.invalidateShadows();
   }

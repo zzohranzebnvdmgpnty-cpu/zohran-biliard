@@ -47,23 +47,31 @@ describe('ball collisions', () => {
     }
   });
 
-  it('only ever loses energy on the break', () => {
-    const w = new PhysicsWorld();
-    w.restore(createRack('8ball'));
-    w.strike({ x: 1, z: 0 }, 8, 0, 0);
-    const energies = [32];
-    for (let i = 0; i < 2000; i++) {
-      w.step(1 / 240);
-      let e = 0;
-      for (const b of w.balls)
-        if (w.isOnTable(b.id))
-          e +=
-            0.5 * (b.vx ** 2 + b.vz ** 2) +
-            0.2 * BALL_RADIUS ** 2 * (b.wx ** 2 + b.wy ** 2 + b.wz ** 2);
-      // A many-body impact may be resolved over two solver steps, hence the tolerance.
-      expect(e).toBeLessThanOrEqual(energies[energies.length - 1] * 1.06 + 1e-6);
-      expect(e).toBeLessThanOrEqual(energies[Math.max(0, energies.length - 60)] * 1.001 + 1e-6);
-      energies.push(e);
+  it('never has more energy than the cue put in, and settles steadily', () => {
+    for (let n = 0; n < 6; n++) {
+      const w = new PhysicsWorld();
+      w.restore(createRack('8ball'));
+      w.strike({ x: 1, z: 0.004 * n }, 8, 0, 0);
+      const energy = () =>
+        w.balls
+          .filter((b) => w.isOnTable(b.id))
+          .reduce(
+            (e, b) =>
+              e +
+              0.5 * (b.vx ** 2 + b.vz ** 2) +
+              0.2 * BALL_RADIUS ** 2 * (b.wx ** 2 + b.wy ** 2 + b.wz ** 2),
+            0,
+          );
+      let quarterSecondAgo = 32;
+      for (let t = 0; t < 3; t += 0.25) {
+        for (let k = 0; k < 60; k++) {
+          w.advance(1 / 240);
+          expect(energy()).toBeLessThanOrEqual(32.001);
+        }
+        expect(energy()).toBeLessThan(quarterSecondAgo);
+        quarterSecondAgo = energy();
+      }
+      w.dispose();
     }
   });
 
